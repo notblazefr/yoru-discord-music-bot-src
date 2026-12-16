@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+env
+
+# Local databases and generated data
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
