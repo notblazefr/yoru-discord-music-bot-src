@@ -108,8 +108,10 @@ module.exports = {
                 if (!myChannel || !hasPerms(PermissionFlagsBits.MuteMembers)) return;
                 const state = subCommand === 'muteall';
                 const members = [...myChannel.members.values()].filter(m => !m.user.bot);
-                await Promise.all(members.map(m => m.voice.setMute(state).catch(() => null)));
-                return sendResponse(`${state ? 'Muted' : 'Unmuted'} ${members.length} members in **${myChannel.name}**.`);
+                const results = await Promise.allSettled(members.map(m => m.voice.setMute(state)));
+                const succeeded = results.filter(result => result.status === 'fulfilled').length;
+                const failed = results.length - succeeded;
+                return sendResponse(`${state ? 'Muted' : 'Unmuted'} ${succeeded}/${members.length} members in **${myChannel.name}**.${failed ? ` ${failed} failed (permissions, hierarchy, or API error).` : ''}`, failed > 0 && succeeded === 0);
             }
 
             case 'deafenall':
@@ -117,8 +119,10 @@ module.exports = {
                 if (!myChannel || !hasPerms(PermissionFlagsBits.DeafenMembers)) return;
                 const state = subCommand === 'deafenall';
                 const members = [...myChannel.members.values()].filter(m => !m.user.bot);
-                await Promise.all(members.map(m => m.voice.setDeaf(state).catch(() => null)));
-                return sendResponse(`${state ? 'Deafened' : 'Undeafened'} ${members.length} members in **${myChannel.name}**.`);
+                const results = await Promise.allSettled(members.map(m => m.voice.setDeaf(state)));
+                const succeeded = results.filter(result => result.status === 'fulfilled').length;
+                const failed = results.length - succeeded;
+                return sendResponse(`${state ? 'Deafened' : 'Undeafened'} ${succeeded}/${members.length} members in **${myChannel.name}**.${failed ? ` ${failed} failed (permissions, hierarchy, or API error).` : ''}`, failed > 0 && succeeded === 0);
             }
 
             case 'moveall':
@@ -127,8 +131,10 @@ module.exports = {
                 const dest = findChannel(args.slice(1).join(' '));
                 if (!dest) return sendResponse('❌ Target channel not found.', true);
                 const members = [...myChannel.members.values()];
-                await Promise.all(members.map(m => m.voice.setChannel(dest).catch(() => null)));
-                return sendResponse(`Moved ${members.length} members to **${dest.name}**.`);
+                const results = await Promise.allSettled(members.map(m => m.voice.setChannel(dest)));
+                const succeeded = results.filter(result => result.status === 'fulfilled').length;
+                const failed = results.length - succeeded;
+                return sendResponse(`Moved ${succeeded}/${members.length} members to **${dest.name}**.${failed ? ` ${failed} failed (permissions, hierarchy, or API error).` : ''}`, failed > 0 && succeeded === 0);
             }
 
             case 'pullall': {
@@ -138,8 +144,10 @@ module.exports = {
                 for (const channel of otherChannels.values()) {
                     allMembers.push(...channel.members.values());
                 }
-                await Promise.all(allMembers.map(m => m.voice.setChannel(myChannel).catch(() => null)));
-                return sendResponse(`Pulled ${allMembers.length} members into **${myChannel.name}**.`);
+                const results = await Promise.allSettled(allMembers.map(m => m.voice.setChannel(myChannel)));
+                const succeeded = results.filter(result => result.status === 'fulfilled').length;
+                const failed = results.length - succeeded;
+                return sendResponse(`Pulled ${succeeded}/${allMembers.length} members into **${myChannel.name}**.${failed ? ` ${failed} failed (permissions, hierarchy, or API error).` : ''}`, failed > 0 && succeeded === 0);
             }
 
             default:
