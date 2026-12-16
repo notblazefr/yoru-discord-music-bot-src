@@ -19,9 +19,9 @@ module.exports = (client) => {
         nodes: [
             {
                 id: "Yoru-Node-01",
-                host: process.env.LAVALINK_HOST || "localhost",
-                port: parseInt(process.env.LAVALINK_PORT) || 2333,
-                authorization: process.env.LAVALINK_PASSWORD || "youshallnotpass",
+                host: process.env.LAVALINK_HOST,
+                port: Number(process.env.LAVALINK_PORT),
+                authorization: process.env.LAVALINK_PASSWORD,
                 secure: process.env.LAVALINK_SECURE === 'true'
             }
         ],
