@@ -2,7 +2,7 @@
 
 # 🌙 Yoru Discord Music Bot
 
-*A powerful Discord music bot source built with **Discord.js v15** and **Lavalink**, featuring music playback, voice channel moderation, and a clean, beginner-friendly codebase.*
+*A powerful Discord music bot source built with **Discord.js v14** and **Lavalink**, featuring music playback, voice channel moderation, and a clean, beginner-friendly codebase.*
 
 ![Node.js](https://img.shields.io/badge/Node.js-v24.17.0-339933?style=for-the-badge\&logo=node.js)
 ![Discord.js](https://img.shields.io/badge/Discord.js-v15-5865F2?style=for-the-badge\&logo=discord)
@@ -50,7 +50,7 @@
 # 📁 Project Structure
 
 ```text
-│   .env
+│   .env.example
 │   config.json
 │   index.js
 │   package.json
@@ -106,7 +106,7 @@
 # 🚀 Requirements
 
 * Node.js **v24.17.0**
-* Discord.js **v15**
+* Discord.js **v14**
 * A running Lavalink server
 * Discord Bot Token
 
@@ -114,7 +114,7 @@
 
 # ⚙️ Environment Variables
 
-Create a `.env` file using the following template:
+Copy `.env.example` to `.env` and fill in your private credentials:
 
 ```env
 TOKEN=your_discord_bot_token_here
@@ -148,7 +148,7 @@ Install dependencies
 npm install
 ```
 
-Configure your `.env` file and `config.json`.
+Copy `.env.example` to `.env`, fill in your Discord and Lavalink credentials, and configure `config.json`.
 
 ---
 
