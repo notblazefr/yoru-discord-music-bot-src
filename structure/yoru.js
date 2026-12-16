@@ -25,6 +25,16 @@ class Yoru extends Client {
     }
 
     async boot() {
+        const requiredEnv = ['TOKEN', 'CLIENT_ID', 'LAVALINK_HOST', 'LAVALINK_PORT', 'LAVALINK_PASSWORD'];
+        const missingEnv = requiredEnv.filter(key => !process.env[key]?.trim());
+        const port = Number(process.env.LAVALINK_PORT);
+        if (missingEnv.length) {
+            throw new Error(`Missing required environment variable(s): ${missingEnv.join(', ')}. Configure your .env file before starting Yoru.`);
+        }
+        if (!Number.isInteger(port) || port < 1 || port > 65535) {
+            throw new Error('LAVALINK_PORT must be a valid TCP port between 1 and 65535.');
+        }
+
         try {
             // Orchestrate core framework systems
             require(path.join(__dirname, '../handles/lavalinkHandler'))(this);
