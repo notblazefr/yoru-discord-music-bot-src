@@ -55,8 +55,9 @@ module.exports = {
         const botAvatar = client.user.displayAvatarURL({ forceStatic: true, size: 512 });
 
         // links
-        const inviteLink = client.config?.invite || `https://discord.com/api/oauth2/authorize?client_id=${client.user.id}&permissions=8&scope=bot`;
-        const supportLink = client.config?.support || "https://discord.gg/your-support-server";
+        const linkButtons = [];
+        if (client.config?.invite) linkButtons.push({ type: 2, style: 5, url: client.config.invite, label: "INVITE YORU" });
+        if (client.config?.support) linkButtons.push({ type: 2, style: 5, url: client.config.support, label: "SUPPORT SERVER" });
 
         // send response
         return message.reply({
@@ -99,20 +100,7 @@ module.exports = {
                         },
                         {
                             type: 1, // Action Row component
-                            components: [
-                                {
-                                    type: 2, // Button component
-                                    style: 5, // Link type style
-                                    url: inviteLink,
-                                    label: "INVITE YORU"
-                                },
-                                {
-                                    type: 2, // Button component
-                                    style: 5, // Link type style
-                                    url: supportLink,
-                                    label: "SUPPORT SERVER"
-                                }
-                            ]
+                            components: linkButtons
                         }
                     ]
                 }
